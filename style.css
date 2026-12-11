@@ -1,5 +1,7 @@
 
-/* CONFIGURAÇÕES GERAIS */
+/* =========================================
+   1. CONFIGURAÇÕES GERAIS
+========================================= */
 
 * {
     margin: 0;
@@ -8,246 +10,409 @@
 }
 
 body {
-    background-color: #050705;
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
+    background-color: #080b14;
+    color: #ffffff;
+    font-family: "Segoe UI", Arial, sans-serif;
 }
 
+/* =========================================
+   2. ESTRUTURA PRINCIPAL
+========================================= */
 
-/* ESTRUTURA PRINCIPAL */
-
-.container {
+.app-container {
     display: flex;
+    width: 100%;
     min-height: 100vh;
 }
 
-
-/* MENU LATERAL */
+/* =========================================
+   3. BARRA LATERAL
+========================================= */
 
 .sidebar {
     width: 325px;
-    background: linear-gradient(
-        180deg,
-        #101b0e,
-        #050705
-    );
-
-    padding: 35px;
-    border-right: 1px solid #c9d92a;
+    min-width: 325px;
+    min-height: 100vh;
+    background-color: #080d09;
+    padding: 95px 35px 30px;
 }
 
 .logo {
-    font-size: 65px;
-    font-weight: bold;
+    margin-bottom: 28px;
+}
+
+.logo h1 {
+    font-size: 64px;
+    font-weight: 800;
     font-style: italic;
-    color: #e8ed25;
-    margin-bottom: 25px;
+    color: #dce600;
+    letter-spacing: -4px;
 }
 
-.new-chat {
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+}
+
+.new-chat-button {
     width: 100%;
-    padding: 18px;
-    border: 1px solid #d8e526;
-    border-radius: 15px;
+    padding: 16px 12px;
     background: transparent;
-    color: #e8ed25;
+    border: 2px solid #dce600;
+    border-radius: 16px;
+    color: #dce600;
     font-size: 18px;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
-.history {
-    margin-top: 65px;
-    color: #aaa;
-    font-size: 20px;
+.new-chat-button:hover {
+    background-color: rgba(220, 230, 0, 0.10);
+}
+
+.history-button {
+    width: 100%;
+    padding: 10px 0;
+    background: transparent;
+    border: none;
+    color: #929baa;
+    font-size: 17px;
+    text-align: left;
     cursor: pointer;
+    transition: color 0.3s ease;
 }
 
-.history span {
-    color: #e8ed25;
-    margin-right: 10px;
+.history-button:hover {
+    color: #dce600;
 }
 
-
-/* CONTEÚDO PRINCIPAL */
+/* =========================================
+   4. CONTEÚDO PRINCIPAL
+========================================= */
 
 .main-content {
     flex: 1;
-    padding: 45px;
-    display: flex;
-    flex-direction: column;
+    min-width: 0;
+    padding: 24px;
 }
 
-
-/* CABEÇALHO */
-
-.header {
-    color: #e8ed25;
-    letter-spacing: 5px;
-    font-size: 16px;
+.main-header {
     text-align: center;
-    padding: 15px;
-    border-bottom: 1px solid #8c9a20;
+    padding: 12px 0 28px;
 }
 
+.main-header p {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #aeb8cc;
+    text-transform: uppercase;
+}
 
-/* ÁREA DO CHAT */
+/* =========================================
+   5. PAINEL DO CHAT
+========================================= */
 
-.chat-container {
-    flex: 1;
-    border: 2px solid #a8b52a;
-    border-radius: 30px;
-    margin-top: 25px;
-    padding: 40px;
+.chat-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 20px;
 
-    display: flex;
-    flex-direction: column;
     position: relative;
+    height: calc(100vh - 110px);
+    padding: 40px 40px 20px;
+
+    border: 1px solid rgba(130, 150, 190, 0.18);
+    border-radius: 18px;
+
+    background: linear-gradient(
+        145deg,
+        #111827 0%,
+        #0d1320 100%
+    );
+
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+}
+
+/* =========================================
+   6. ÁREA DE BOAS-VINDAS
+========================================= */
+
+.welcome-area {
+    grid-column: 1;
+    align-self: center;
+    padding-top: 20px;
+}
+
+.welcome-area h2 {
+    font-size: 46px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.welcome-area h2 span {
+    color: #dce600;
+}
+
+.welcome-area p {
+    margin-top: 14px;
+    font-size: 18px;
+    color: #aeb8cc;
+}
+
+/* =========================================
+   7. ESPAÇO DO PERSONAGEM
+========================================= */
+
+.robot-container {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
 
     background: radial-gradient(
-        ellipse at bottom left,
-        #142113,
-        #050705 65%
+        circle,
+        rgba(50, 75, 120, 0.12) 0%,
+        transparent 70%
     );
 }
 
+/* =========================================
+   8. ÁREA DE CONVERSA
+========================================= */
 
-/* MENSAGEM DE BOAS-VINDAS */
-
-.welcome-message {
-    margin-top: 35px;
-    margin-left: 0;
+.conversation-area {
+    grid-column: 1 / -1;
+    min-height: 0;
 }
 
-.welcome-message h1 {
-    font-size: clamp(42px, 5vw, 75px);
-    line-height: 1.3;
-}
+/* =========================================
+   9. FORMULÁRIO DE MENSAGEM
+========================================= */
 
-.welcome-message h1 span {
-    color: #e8ed25;
-    font-style: italic;
-}
-
-.welcome-message p {
-    font-size: 27px;
-    margin-top: 20px;
-}
-
-
-/* ÁREA DAS MENSAGENS */
-
-.messages {
-    flex: 1;
-    overflow-y: auto;
-    margin-top: 30px;
+.message-form {
+    grid-column: 1 / -1;
     display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-
-/* CAMPO DE DIGITAÇÃO */
-
-.input-area {
-    display: flex;
-    gap: 15px;
     align-items: center;
-    margin-top: auto;
+    gap: 12px;
+
+    width: 100%;
+    margin-top: 0;
+    padding: 12px 16px;
+
+    background-color: #080d18;
+    border: 1px solid #303b52;
+    border-radius: 14px;
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
 }
 
-.input-area input {
+.message-form:focus-within {
+    border-color: #dce600;
+    box-shadow: 0 0 12px rgba(220, 230, 0, 0.08);
+}
+
+.message-input {
     flex: 1;
     min-width: 0;
-    padding: 22px;
-    border: 2px solid #a8b52a;
-    border-radius: 20px;
+    padding: 12px;
 
-    background: #080908;
-    color: white;
-    font-size: 18px;
-    outline: none;
-}
-
-.input-area input:focus {
-    border-color: #e8ed25;
-}
-
-.input-area button {
-    padding: 20px 30px;
     border: none;
-    border-radius: 30px;
+    outline: none;
 
-    background: #e8ed25;
-    color: #050705;
+    background: transparent;
+    color: #ffffff;
+    font-size: 15px;
+}
 
-    font-size: 18px;
-    font-weight: bold;
+.message-input::placeholder {
+    color: #8993a6;
+}
+
+/* =========================================
+   10. BOTÕES DO FORMULÁRIO
+========================================= */
+
+.microphone-button,
+.send-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
     cursor: pointer;
 }
 
-.input-area button:hover {
-    background: #cbd51c;
+.microphone-button {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+
+    background: transparent;
+    color: #cbd5e1;
+
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
 }
 
+.microphone-button:hover {
+    background-color: #1c2638;
+    color: #dce600;
+}
 
-/* RESPONSIVIDADE */
+.send-button {
+    gap: 8px;
+    min-width: 112px;
+    padding: 13px 20px;
+    border-radius: 10px;
 
-@media (max-width: 768px) {
+    background: linear-gradient(
+        135deg,
+        #e8ef00,
+        #cbd600
+    );
+
+    color: #080b14;
+    font-size: 15px;
+    font-weight: 700;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.send-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 16px rgba(220, 230, 0, 0.18);
+}
+
+.send-button:active {
+    transform: translateY(0);
+}
+
+.message-form svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* =========================================
+   11. RESPONSIVIDADE - TABLETS
+========================================= */
+
+@media (max-width: 1000px) {
 
     .sidebar {
-        width: 90px;
-        padding: 15px;
-    }
-
-    .logo {
-        font-size: 35px;
-    }
-
-    .new-chat {
-        font-size: 0;
-        padding: 12px;
-    }
-
-    .new-chat span {
-        font-size: 20px;
-    }
-
-    .history {
-        font-size: 0;
-    }
-
-    .history span {
-        font-size: 25px;
-    }
-
-    .main-content {
-        padding: 15px;
-    }
-
-    .header {
-        font-size: 10px;
-        letter-spacing: 2px;
-    }
-
-    .chat-container {
+        width: 220px;
+        min-width: 220px;
         padding: 20px;
     }
 
-    .welcome-message p {
-        font-size: 18px;
+    .main-content {
+        padding: 18px;
     }
 
-    .input-area {
-        flex-wrap: wrap;
+    .chat-panel {
+        padding: 28px;
     }
 
-    .input-area input {
+    .welcome-area h2 {
+        font-size: 38px;
+    }
+}
+
+/* =========================================
+   12. RESPONSIVIDADE - CELULARES
+========================================= */
+
+@media (max-width: 700px) {
+
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
         width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 16px;
+    }
+
+    .logo {
+        margin-bottom: 16px;
+    }
+
+    .logo h1 {
+        font-size: 42px;
+    }
+
+    .sidebar-navigation {
+        flex-direction: row;
+        gap: 16px;
+        align-items: center;
+    }
+
+    .new-chat-button {
+        padding: 12px 8px;
         font-size: 14px;
     }
 
-    .input-area button {
-        padding: 15px 20px;
+    .history-button {
+        width: auto;
+        font-size: 14px;
+    }
+
+    .main-content {
+        padding: 12px;
+    }
+
+    .main-header {
+        padding: 12px 0 18px;
+    }
+
+    .main-header p {
+        font-size: 11px;
+    }
+
+    .chat-panel {
+        height: auto;
+        min-height: 650px;
+        padding: 24px 16px 16px;
+
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto minmax(100px, 1fr) auto;
+    }
+
+    .welcome-area,
+    .robot-container {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+    .conversation-area,
+    .message-form {
+        grid-column: 1;
+    }
+
+    .welcome-area h2 {
+        font-size: 34px;
+    }
+
+    .robot-container {
+        min-height: 220px;
+    }
+
+    .message-form {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .send-button {
+        min-width: auto;
+        padding: 12px;
     }
 }

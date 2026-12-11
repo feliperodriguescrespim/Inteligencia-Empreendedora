@@ -3,84 +3,174 @@
 
 <html lang="pt-BR">
 
-    <head>
+<head>
 
-        <meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>E.I. - Empreendedor Inteligente</title>
+    <title>E.I. - Empreendedor Inteligente</title>
+<link rel="stylesheet" href="style.css">
+</head>
 
-    </head>
+<body>
 
-    <body>
+    <!-- CONTAINER PRINCIPAL -->
+    <div class="app-container">
 
-        <!-- CONTAINER PRINCIPAL -->
-        <div class="app-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-            <!-- MENU LATERAL -->
-            <aside class="sidebar">
+            <div class="logo">
+                <h1>E.I.</h1>
+            </div>
 
-                <!-- LOGOTIPO -->
-                <div class="logo">
-                    <h1>E.I.</h1>
+            <nav class="sidebar-navigation">
+
+                <button type="button"
+                    class="new-chat-button"
+                    id="new-chat-button">
+
+                    Nova Conversa
+
+                </button>
+
+                <button type="button"
+                    class="history-button"
+                    id="history-button">
+
+                    Histórico
+
+                </button>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- CABEÇALHO -->
+            <header class="main-header">
+
+                <p>
+                    SEU ASSISTENTE DIGITAL, EMPREENDEDOR INTELIGENTE
+                </p>
+
+            </header>
+
+
+            <!-- PAINEL DO CHAT -->
+            <section class="chat-panel">
+
+                <!-- APRESENTAÇÃO -->
+                <div class="welcome-area">
+
+                    <h2>
+                        Olá, eu sou<br>
+                        o <span>E.I.</span>
+                    </h2>
+
+                    <p>
+                        Por onde vamos começar?
+                    </p>
+
                 </div>
 
-                <!-- NAVEGAÇÃO -->
-                <nav class="sidebar-navigation">
 
-                    <button
-                        type="button"
-                        class="new-chat-button"
-                        id="new-chat-button"
-                    >
-                        Nova Conversa
-                    </button>
+                <!-- PERSONAGEM -->
+                <div class="robot-container">
 
-                    <button
-                        type="button"
-                        class="history-button"
-                        id="history-button"
-                    >
-                        Histórico
-                    </button>
+                    <!-- Imagem futura do E.I. -->
 
-                </nav>
-
-            </aside>
-            <main class="main-content">
-                <header class="main-header">
-<section class="chat-panel">
-    <div class="welcome-area">
-<div class="conversation-area" id="conversation-area">
-
-    <!-- As mensagens aparecerão aqui -->
-
-</div>
-    <h2>
-        Olá, eu sou<br>
-        o <span>E.I.</span>
-    </h2>
-
-    <p>
-        Por onde vamos começar?
-    </p>
-
-</div>
+                </div>
 
 
-</section>
-    <p>
-        SEU ASSISTENTE DIGITAL, EMPREENDEDOR INTELIGENTE
-    </p>
+                <!-- ÁREA DE CONVERSAÇÃO -->
+                <div class="conversation-area"
+                    id="conversation-area">
 
-</header>
+                    <!-- Mensagens futuras -->
+
+<!-- FORMULÁRIO DE MENSAGENS -->
+<form class="message-form" id="message-form">
+
+    <!-- CAMPO DE DIGITAÇÃO -->
+    <input
+        type="text"
+        class="message-input"
+        id="user-input"
+        name="message"
+        placeholder="Digite sua mensagem..."
+        autocomplete="off"
+        aria-label="Digite sua mensagem"
+    >
+
+    <!-- BOTÃO MICROFONE -->
+    <button
+        type="button"
+        class="microphone-button"
+        id="microphone-button"
+        aria-label="Iniciar gravação de voz"
+    >
+
+        <svg viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+
+            <rect x="9" y="3" width="6" height="12"
+                rx="3" stroke="currentColor"
+                stroke-width="1.7"/>
+
+            <path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-3 0h6"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"/>
+
+        </svg>
+
+    </button>
+
+    <!-- BOTÃO ENVIAR -->
+    <button
+        type="submit"
+        class="send-button"
+        id="send-button"
+    >
+
+        <svg viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+
+            <path d="m21 3-7.5 18-3.5-7.5L2.5 10 21 3Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"/>
+
+            <path d="M10 13.5 21 3"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"/>
+
+        </svg>
+
+        <span>Enviar</span>
+
+    </button>
+
+</form>
 
 
-</main>
+                </div>
 
-        </div>
+            </section>
 
-    </body>
+        </main>
+
+    </div>
+
+</body>
 
 </html>
+
